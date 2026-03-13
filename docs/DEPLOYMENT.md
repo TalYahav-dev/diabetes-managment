@@ -126,10 +126,11 @@ Even though Render is the default recommendation, the repo still includes a Dock
    - `USDA_API_KEY`
    - `NIGHTSCOUT_URL`
    - `NIGHTSCOUT_AUTH`
-5. Deploy.
-6. Confirm the health check passes at `/api/health`.
-7. Add your real custom HTTPS domain.
-8. Open that HTTPS domain on the phone and install the PWA.
+5. Do not set `NODE_ENV=production` in the Render env vars for this source build path. The build needs dev dependencies like Vite and TypeScript installed.
+6. Deploy.
+7. Confirm the health check passes at `/api/health`.
+8. Add your real custom HTTPS domain.
+9. Open that HTTPS domain on the phone and install the PWA.
 
 ## First Production Checklist
 

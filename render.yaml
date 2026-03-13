@@ -9,8 +9,6 @@ services:
     startCommand: npm run start
     healthCheckPath: /api/health
     envVars:
-      - key: NODE_ENV
-        value: production
       - key: NODE_VERSION
         value: 22.17.0
       - key: HOST
