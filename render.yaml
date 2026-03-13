@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: diabetes-meal-tracker
+    runtime: node
+    # Change before the first deploy if a different region is better for your primary device/user base.
+    region: frankfurt
+    autoDeployTrigger: commit
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.17.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: OPENAI_VISION_MODEL
+        value: gpt-4o-mini
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: USDA_API_KEY
+        sync: false
+      - key: NIGHTSCOUT_URL
+        sync: false
+      - key: NIGHTSCOUT_AUTH
+        sync: false
