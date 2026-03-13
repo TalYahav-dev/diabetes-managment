@@ -127,10 +127,11 @@ Even though Render is the default recommendation, the repo still includes a Dock
    - `NIGHTSCOUT_URL`
    - `NIGHTSCOUT_AUTH`
 5. Do not set `NODE_ENV=production` in the Render env vars for this source build path. The build needs dev dependencies like Vite and TypeScript installed.
-6. Deploy.
-7. Confirm the health check passes at `/api/health`.
-8. Add your real custom HTTPS domain.
-9. Open that HTTPS domain on the phone and install the PWA.
+6. The Blueprint already forces this in the build step with `npm ci --include=dev && npm run build`.
+7. Deploy.
+8. Confirm the health check passes at `/api/health`.
+9. Add your real custom HTTPS domain.
+10. Open that HTTPS domain on the phone and install the PWA.
 
 ## First Production Checklist
 
