@@ -576,7 +576,7 @@ export default function MealForm() {
           <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</div>
         ) : null}
 
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="sticky bottom-[calc(env(safe-area-inset-bottom)+5.75rem)] z-10 -mx-1 flex flex-col gap-3 rounded-[1.5rem] border border-white/70 bg-white/95 p-3 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)] sm:static sm:mx-0 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:flex-row">
           <button
             className="inline-flex items-center justify-center rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
             disabled={isSaving}

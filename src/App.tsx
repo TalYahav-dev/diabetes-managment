@@ -90,7 +90,7 @@ export default function App() {
         </div>
       ) : null}
 
-      <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto max-w-5xl px-4 py-6 pb-[calc(env(safe-area-inset-bottom)+8rem)] sm:px-6 sm:py-8 sm:pb-8">
         <Outlet />
       </main>
 
