@@ -78,27 +78,27 @@ export default function PhotoCapture({ photoBlob, photoThumbnail, onChange }: Ph
         : "Uses the rear camera when available and stores a thumbnail for fast lists.");
 
   return (
-    <section className="rounded-[1.75rem] border border-white/70 bg-white/90 p-6 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
+    <section className="rounded-[2rem] bg-[#f5f0fa] p-6 clay">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h3 className="text-lg font-semibold text-slate-900">Meal photo</h3>
-          <p className="mt-1 text-sm leading-6 text-slate-600">
+          <h3 className="text-lg font-bold text-[#3d3252]">Meal photo</h3>
+          <p className="mt-1 text-sm leading-6 text-[#7b6f96]">
             Capture from the camera or choose an image file. Photos stay local in IndexedDB.
           </p>
         </div>
         {photoBlob ? (
-          <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-medium uppercase tracking-[0.12em] text-teal-800">
+          <span className="rounded-full bg-[#d1fae5] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#065f46] clay-tag">
             Photo saved
           </span>
         ) : null}
       </div>
 
-      <div className="mt-5 overflow-hidden rounded-[1.5rem] border border-slate-200 bg-slate-100">
+      <div className="mt-5 overflow-hidden rounded-[1.5rem] bg-[#ede8f5] clay-inset">
         {isLive ? (
           <video
             ref={videoRef}
             autoPlay
-            className="aspect-[4/3] w-full bg-slate-950 object-cover"
+            className="aspect-[4/3] w-full bg-[#3d3252] object-cover"
             muted
             playsInline
           />
@@ -109,7 +109,7 @@ export default function PhotoCapture({ photoBlob, photoThumbnail, onChange }: Ph
             src={previewUrl}
           />
         ) : (
-          <div className="flex aspect-[4/3] items-center justify-center px-6 text-center text-sm leading-6 text-slate-500">
+          <div className="flex aspect-[4/3] items-center justify-center px-6 text-center text-sm leading-6 text-[#8b7fa8]">
             No photo attached yet. Use the camera for a quick shot or upload an existing image.
           </div>
         )}
@@ -119,7 +119,7 @@ export default function PhotoCapture({ photoBlob, photoThumbnail, onChange }: Ph
         {isLive ? (
           <>
             <button
-              className="inline-flex items-center justify-center rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+              className="inline-flex items-center justify-center rounded-full bg-[#8b5cf6] px-5 py-3 text-sm font-bold text-white clay-btn hover:bg-[#7c3aed] disabled:cursor-not-allowed"
               disabled={isProcessing}
               onClick={() => void handleCaptureClick()}
               type="button"
@@ -127,7 +127,7 @@ export default function PhotoCapture({ photoBlob, photoThumbnail, onChange }: Ph
               {isProcessing ? "Processing..." : "Capture photo"}
             </button>
             <button
-              className="inline-flex items-center justify-center rounded-full border border-slate-300 px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-white"
+              className="inline-flex items-center justify-center rounded-full bg-[#ede8f5] px-5 py-3 text-sm font-bold text-[#6b5f83] clay-btn hover:bg-[#f5f0fa]"
               onClick={stopCamera}
               type="button"
             >
@@ -136,7 +136,7 @@ export default function PhotoCapture({ photoBlob, photoThumbnail, onChange }: Ph
           </>
         ) : (
           <button
-            className="inline-flex items-center justify-center rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+            className="inline-flex items-center justify-center rounded-full bg-[#8b5cf6] px-5 py-3 text-sm font-bold text-white clay-btn hover:bg-[#7c3aed] disabled:cursor-not-allowed"
             disabled={!isSupported || !isSecureContextReady || isStarting || isProcessing}
             onClick={() => void startCamera()}
             type="button"
@@ -146,7 +146,7 @@ export default function PhotoCapture({ photoBlob, photoThumbnail, onChange }: Ph
         )}
 
         <label
-          className="inline-flex cursor-pointer items-center justify-center rounded-full border border-slate-300 px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-white"
+          className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#ede8f5] px-5 py-3 text-sm font-bold text-[#6b5f83] clay-btn hover:bg-[#f5f0fa]"
           htmlFor={fileInputId}
         >
           Upload photo
@@ -162,7 +162,7 @@ export default function PhotoCapture({ photoBlob, photoThumbnail, onChange }: Ph
 
         {photoBlob || isLive ? (
           <button
-            className="inline-flex items-center justify-center rounded-full border border-rose-200 px-5 py-3 text-sm font-medium text-rose-700 transition hover:bg-rose-50"
+            className="inline-flex items-center justify-center rounded-full bg-[#ffe4e6] px-5 py-3 text-sm font-bold text-[#be123c] clay-btn hover:bg-[#fecdd3]"
             onClick={handleRemovePhoto}
             type="button"
           >
@@ -173,7 +173,7 @@ export default function PhotoCapture({ photoBlob, photoThumbnail, onChange }: Ph
 
       <p
         className={`mt-4 text-sm leading-6 ${
-          localError || error ? "text-rose-700" : "text-slate-500"
+          localError || error ? "font-medium text-[#be123c]" : "text-[#8b7fa8]"
         }`}
       >
         {message}
@@ -181,4 +181,3 @@ export default function PhotoCapture({ photoBlob, photoThumbnail, onChange }: Ph
     </section>
   );
 }
-

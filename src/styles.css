@@ -1,16 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 :root {
-  color: #0f172a;
+  color: #3d3252;
+  font-family: "Nunito", "Avenir Next", "Segoe UI", sans-serif;
   background:
-    radial-gradient(circle at top left, rgba(20, 184, 166, 0.16), transparent 36%),
-    radial-gradient(circle at top right, rgba(251, 191, 36, 0.18), transparent 32%),
-    linear-gradient(180deg, #f8fafc 0%, #eef6f3 100%);
-  font-family: "Avenir Next", "Segoe UI", sans-serif;
+    radial-gradient(circle at top left, rgba(196, 181, 253, 0.25), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(167, 243, 208, 0.2), transparent 40%),
+    radial-gradient(circle at top right, rgba(253, 186, 186, 0.15), transparent 35%),
+    linear-gradient(160deg, #f0e6f6 0%, #e8f0f6 40%, #edf4f0 70%, #f6ede8 100%);
 }
 
 html {
-  background: #eef6f3;
+  background: #ede4f3;
 }
 
 body {
@@ -31,6 +33,68 @@ textarea {
 }
 
 ::selection {
-  background: rgba(13, 148, 136, 0.24);
+  background: rgba(139, 92, 246, 0.22);
 }
 
+/* ── Claymorphism shadow utilities ── */
+
+.clay {
+  box-shadow:
+    6px 6px 14px rgba(174, 162, 192, 0.45),
+    -6px -6px 14px rgba(255, 255, 255, 0.8);
+}
+
+.clay-sm {
+  box-shadow:
+    4px 4px 10px rgba(174, 162, 192, 0.38),
+    -4px -4px 10px rgba(255, 255, 255, 0.75);
+}
+
+.clay-lg {
+  box-shadow:
+    10px 10px 24px rgba(174, 162, 192, 0.5),
+    -10px -10px 24px rgba(255, 255, 255, 0.65);
+}
+
+.clay-inset {
+  box-shadow:
+    inset 3px 3px 7px rgba(174, 162, 192, 0.3),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.55);
+}
+
+/* Clay button hover/active feedback */
+.clay-btn {
+  box-shadow:
+    4px 4px 10px rgba(174, 162, 192, 0.4),
+    -4px -4px 10px rgba(255, 255, 255, 0.75);
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.clay-btn:hover {
+  box-shadow:
+    2px 2px 6px rgba(174, 162, 192, 0.3),
+    -2px -2px 6px rgba(255, 255, 255, 0.6);
+  transform: translateY(1px);
+}
+
+.clay-btn:active {
+  box-shadow:
+    inset 2px 2px 5px rgba(174, 162, 192, 0.35),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.45);
+  transform: translateY(0);
+}
+
+.clay-btn:disabled {
+  box-shadow:
+    3px 3px 8px rgba(174, 162, 192, 0.25),
+    -3px -3px 8px rgba(255, 255, 255, 0.5);
+  transform: none;
+  opacity: 0.6;
+}
+
+/* Clay tag/badge (smaller shadow) */
+.clay-tag {
+  box-shadow:
+    2px 2px 6px rgba(174, 162, 192, 0.3),
+    -2px -2px 6px rgba(255, 255, 255, 0.65);
+}

@@ -12,26 +12,26 @@ function sourceLabel(source: FoodSearchResult["source"]) {
 
 export default function FoodResultCard({ actionLabel, onSelect, result }: FoodResultCardProps) {
   return (
-    <article className="rounded-[1.5rem] border border-white/70 bg-white/85 p-4 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
+    <article className="rounded-[2rem] bg-[#f5f0fa] p-4 clay">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h4 className="text-base font-semibold text-slate-900">{result.name}</h4>
-            <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500">
+            <h4 className="text-base font-bold text-[#3d3252]">{result.name}</h4>
+            <span className="rounded-full bg-[#ede8f5] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#8b7fa8] clay-tag">
               {sourceLabel(result.source)}
             </span>
           </div>
-          {result.brand ? <p className="mt-1 text-sm text-slate-500">{result.brand}</p> : null}
+          {result.brand ? <p className="mt-1 text-sm text-[#8b7fa8]">{result.brand}</p> : null}
         </div>
-        <div className="rounded-2xl bg-teal-50 px-3 py-2 text-right">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-teal-700">Carbs</p>
-          <p className="text-lg font-semibold text-teal-900">{result.carbsPer100g.toFixed(1)} g</p>
-          <p className="text-xs text-teal-700">per 100 g</p>
+        <div className="rounded-2xl bg-[#d1fae5] px-3 py-2 text-right clay-tag">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#059669]">Carbs</p>
+          <p className="text-lg font-extrabold text-[#064e3b]">{result.carbsPer100g.toFixed(1)} g</p>
+          <p className="text-xs text-[#059669]">per 100 g</p>
         </div>
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-4">
-        <div className="text-sm text-slate-500">
+        <div className="text-sm text-[#8b7fa8]">
           {result.servingSizeG && result.carbsPerServing ? (
             <p>
               {result.carbsPerServing.toFixed(1)} g carbs per {result.servingSizeG.toFixed(0)} g serving
@@ -41,7 +41,7 @@ export default function FoodResultCard({ actionLabel, onSelect, result }: FoodRe
           )}
         </div>
         <button
-          className="inline-flex items-center justify-center rounded-full bg-slate-950 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800"
+          className="inline-flex items-center justify-center rounded-full bg-[#8b5cf6] px-4 py-2.5 text-sm font-bold text-white clay-btn hover:bg-[#7c3aed]"
           onClick={() => onSelect(result)}
           type="button"
         >
@@ -51,4 +51,3 @@ export default function FoodResultCard({ actionLabel, onSelect, result }: FoodRe
     </article>
   );
 }
-

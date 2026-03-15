@@ -37,7 +37,7 @@ export default function BGChart({
 }: BGChartProps) {
   if (entries.length === 0) {
     return (
-      <div className="rounded-[1.75rem] border border-dashed border-slate-300 bg-white/70 p-6 text-sm text-slate-500">
+      <div className="rounded-[2rem] bg-[#ede8f5] p-6 text-sm text-[#8b7fa8] clay-inset">
         No BG data available for this range.
       </div>
     );
@@ -87,7 +87,7 @@ export default function BGChart({
   const showMealLabels = meals.length <= 6;
 
   return (
-    <div className="overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/90 p-4 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
+    <div className="overflow-hidden rounded-[2rem] bg-[#f5f0fa] p-4 clay">
       <svg
         aria-label="Blood glucose chart with meal markers"
         className="h-auto w-full"
@@ -97,15 +97,15 @@ export default function BGChart({
         <title>Blood glucose chart with target range and meal markers</title>
         <defs>
           <linearGradient id="bg-line-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#14b8a6" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#14b8a6" stopOpacity="0.02" />
+            <stop offset="0%" stopColor="#a78bfa" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="#a78bfa" stopOpacity="0.02" />
           </linearGradient>
         </defs>
 
         <rect
-          fill="#dcfce7"
+          fill="#d1fae5"
           height={Math.max(0, yForValue(targetMin) - yForValue(targetMax))}
-          opacity="0.95"
+          opacity="0.7"
           rx="18"
           width={innerWidth}
           x={PADDING.left}
@@ -115,7 +115,7 @@ export default function BGChart({
         {yTicks.map((tick) => (
           <g key={tick}>
             <line
-              stroke={tick === targetMin || tick === targetMax ? "#86efac" : "#e2e8f0"}
+              stroke={tick === targetMin || tick === targetMax ? "#86efac" : "#e2d8f0"}
               strokeDasharray={tick === targetMin || tick === targetMax ? "0" : "4 6"}
               strokeWidth="1"
               x1={PADDING.left}
@@ -124,8 +124,9 @@ export default function BGChart({
               y2={yForValue(tick)}
             />
             <text
-              fill="#64748b"
+              fill="#8b7fa8"
               fontSize="12"
+              fontWeight="600"
               textAnchor="end"
               x={PADDING.left - 10}
               y={yForValue(tick) + 4}
@@ -147,7 +148,7 @@ export default function BGChart({
           return (
             <g key={meal.id}>
               <line
-                stroke="#f59e0b"
+                stroke="#f9a8d4"
                 strokeDasharray="3 5"
                 strokeWidth="1.5"
                 x1={x}
@@ -155,11 +156,12 @@ export default function BGChart({
                 y1={PADDING.top}
                 y2={chartBottom}
               />
-              <circle cx={x} cy={chartBottom + 8} fill="#f59e0b" r="4" />
+              <circle cx={x} cy={chartBottom + 8} fill="#f472b6" r="4" />
               {showMealLabels ? (
                 <text
-                  fill="#92400e"
+                  fill="#9d174d"
                   fontSize="11"
+                  fontWeight="700"
                   textAnchor="middle"
                   x={x}
                   y={chartBottom + 24}
@@ -176,7 +178,7 @@ export default function BGChart({
         <path
           d={linePath}
           fill="none"
-          stroke="#0f766e"
+          stroke="#8b5cf6"
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth="3"
@@ -190,7 +192,7 @@ export default function BGChart({
               key={entry.id}
               cx={xForTime(entry.date.getTime())}
               cy={yForValue(entry.sgv)}
-              fill={isLatestPoint ? "#0f766e" : "#14b8a6"}
+              fill={isLatestPoint ? "#7c3aed" : "#a78bfa"}
               r={isLatestPoint ? 4.5 : 3}
             />
           );
@@ -199,7 +201,7 @@ export default function BGChart({
         {timeTicks.map((tick) => (
           <g key={`${tick.label}-${tick.x}`}>
             <line
-              stroke="#cbd5e1"
+              stroke="#d4c8e8"
               strokeWidth="1"
               x1={tick.x}
               x2={tick.x}
@@ -207,8 +209,9 @@ export default function BGChart({
               y2={chartBottom + 6}
             />
             <text
-              fill="#64748b"
+              fill="#8b7fa8"
               fontSize="12"
+              fontWeight="600"
               textAnchor="middle"
               x={tick.x}
               y={VIEWBOX_HEIGHT - 8}

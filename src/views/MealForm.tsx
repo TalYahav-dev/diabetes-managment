@@ -216,7 +216,7 @@ export default function MealForm() {
 
   if (isEditing && meal === undefined) {
     return (
-      <div className="rounded-[1.75rem] border border-dashed border-slate-300 bg-white/70 p-6 text-sm text-slate-500">
+      <div className="rounded-[2rem] bg-[#ede8f5] p-6 text-sm text-[#8b7fa8] clay-inset">
         Loading meal...
       </div>
     );
@@ -225,10 +225,10 @@ export default function MealForm() {
   if (isEditing && meal === null) {
     return (
       <div className="space-y-4">
-        <div className="rounded-[1.75rem] border border-amber-200 bg-amber-50 p-6 text-sm leading-6 text-amber-900">
+        <div className="rounded-[2rem] bg-[#fef3c7]/70 p-6 text-sm leading-6 font-medium text-[#92400e] clay-inset">
           That meal could not be found. It may have been deleted from local storage.
         </div>
-        <Link className="inline-flex items-center justify-center rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white" to="/meals">
+        <Link className="inline-flex items-center justify-center rounded-full bg-[#8b5cf6] px-5 py-3 text-sm font-bold text-white clay-btn" to="/meals">
           Back to history
         </Link>
       </div>
@@ -258,15 +258,15 @@ export default function MealForm() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-[1.75rem] border border-white/70 bg-white/85 p-6 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
+      <section className="rounded-[2rem] bg-[#f5f0fa] p-6 clay">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm uppercase tracking-[0.16em] text-slate-500">{isEditing ? "Update meal" : "New meal"}</p>
-            <h2 className="mt-2 text-2xl font-semibold text-slate-900">
+            <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">{isEditing ? "Update meal" : "New meal"}</p>
+            <h2 className="mt-2 text-2xl font-bold text-[#3d3252]">
               {isEditing ? "Edit an existing meal entry" : "Log a meal manually"}
             </h2>
           </div>
-          <Link className="text-sm font-medium text-teal-700 hover:text-teal-900" to={isEditing ? "/meals" : "/"}>
+          <Link className="text-sm font-bold text-[#8b5cf6] hover:text-[#7c3aed]" to={isEditing ? "/meals" : "/"}>
             Cancel
           </Link>
         </div>
@@ -274,12 +274,12 @@ export default function MealForm() {
 
       <form className="space-y-5" onSubmit={handleSubmit}>
         <div className="grid gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]">
-          <section className="rounded-[1.75rem] border border-white/70 bg-white/90 p-6 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
+          <section className="rounded-[2rem] bg-[#f5f0fa] p-6 clay">
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="block">
-                <span className="mb-2 block text-sm font-medium text-slate-700">Date and time</span>
+                <span className="mb-2 block text-sm font-bold text-[#6b5f83]">Date and time</span>
                 <input
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white"
+                  className="w-full rounded-2xl border-0 bg-[#ede8f5] px-4 py-3 text-[#3d3252] outline-none transition focus:bg-[#f5f0fa] clay-inset"
                   name="timestamp"
                   onChange={(event) => setForm((current) => ({ ...current, timestamp: event.target.value }))}
                   required
@@ -289,9 +289,9 @@ export default function MealForm() {
               </label>
 
               <label className="block">
-                <span className="mb-2 block text-sm font-medium text-slate-700">Carbs (g)</span>
+                <span className="mb-2 block text-sm font-bold text-[#6b5f83]">Carbs (g)</span>
                 <input
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white"
+                  className="w-full rounded-2xl border-0 bg-[#ede8f5] px-4 py-3 text-[#3d3252] outline-none transition focus:bg-[#f5f0fa] clay-inset"
                   inputMode="decimal"
                   min="0"
                   name="carbsFinal"
@@ -306,9 +306,9 @@ export default function MealForm() {
             </div>
 
             <label className="mt-5 block">
-              <span className="mb-2 block text-sm font-medium text-slate-700">Description</span>
+              <span className="mb-2 block text-sm font-bold text-[#6b5f83]">Description</span>
               <textarea
-                className="min-h-32 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white"
+                className="min-h-32 w-full rounded-2xl border-0 bg-[#ede8f5] px-4 py-3 text-[#3d3252] outline-none transition focus:bg-[#f5f0fa] clay-inset"
                 name="description"
                 onChange={(event) => setForm((current) => ({ ...current, description: event.target.value }))}
                 placeholder="Chicken shawarma plate with rice and salad"
@@ -333,20 +333,20 @@ export default function MealForm() {
               />
             </div>
 
-            <section className="mt-5 rounded-[1.75rem] border border-white/70 bg-slate-50/80 p-5">
+            <section className="mt-5 rounded-[2rem] bg-[#ede8f5]/60 p-5 clay-sm">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <h3 className="text-lg font-semibold text-slate-900">Photo estimate fallback</h3>
-                  <p className="mt-1 text-sm leading-6 text-slate-600">
+                  <h3 className="text-lg font-bold text-[#3d3252]">Photo estimate fallback</h3>
+                  <p className="mt-1 text-sm leading-6 text-[#7b6f96]">
                     Use this for homemade meals or unpackaged foods when barcode lookup does not apply.
                   </p>
-                  <p className="mt-2 text-sm leading-6 text-slate-500">
+                  <p className="mt-2 text-sm leading-6 text-[#8b7fa8]">
                     Packaged foods should be scanned first. If you still use photo estimation, include any visible label
                     carbs or serving details in the meal notes before running it.
                   </p>
                 </div>
                 <button
-                  className="inline-flex items-center justify-center rounded-full bg-slate-950 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+                  className="inline-flex items-center justify-center rounded-full bg-[#8b5cf6] px-4 py-2.5 text-sm font-bold text-white clay-btn hover:bg-[#7c3aed] disabled:cursor-not-allowed"
                   disabled={
                     !form.photoBlob ||
                     isEstimating ||
@@ -362,42 +362,42 @@ export default function MealForm() {
               </div>
 
               {!isLoadingServerConfig && !serverConfig?.integrations.openai.configured ? (
-                <p className="mt-4 text-sm text-amber-700">
+                <p className="mt-4 text-sm font-medium text-[#92400e]">
                   OpenAI estimation must be configured on the server before this feature can be used.
                 </p>
               ) : null}
 
               {!isOnline ? (
-                <p className="mt-4 text-sm text-amber-700">
+                <p className="mt-4 text-sm font-medium text-[#92400e]">
                   You are offline. Reconnect before requesting a new OpenAI photo estimate.
                 </p>
               ) : null}
 
               {estimateError ? (
-                <div className="mt-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+                <div className="mt-4 rounded-2xl bg-[#ffe4e6] px-4 py-3 text-sm font-medium text-[#be123c] clay-inset">
                   {estimateError}
                 </div>
               ) : null}
 
               {carbsEstimated !== null ? (
-                <div className="mt-4 rounded-[1.5rem] border border-teal-100 bg-teal-50/70 px-4 py-4">
+                <div className="mt-4 rounded-[1.5rem] bg-[#d1fae5]/60 px-4 py-4 clay-tag">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                      <p className="text-xs font-medium uppercase tracking-[0.16em] text-teal-700">Latest AI total</p>
-                      <p className="mt-1 text-2xl font-semibold text-teal-950">{carbsEstimated.toFixed(1)} g</p>
+                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#059669]">Latest AI total</p>
+                      <p className="mt-1 text-2xl font-extrabold text-[#064e3b]">{carbsEstimated.toFixed(1)} g</p>
                     </div>
-                    <div className="text-sm text-teal-900/80">
+                    <div className="text-sm text-[#065f46]">
                       Confirmed meal carbs: {confirmedCarbs === null ? "not set yet" : `${confirmedCarbs.toFixed(1)} g`}
                     </div>
                   </div>
                   {estimateDelta !== null && Math.abs(estimateDelta) >= 0.1 ? (
-                    <p className="mt-3 text-sm text-teal-900/80">
+                    <p className="mt-3 text-sm text-[#065f46]">
                       {estimateDelta > 0 ? "+" : ""}
                       {estimateDelta.toFixed(1)} g compared with the latest AI estimate.
                     </p>
                   ) : null}
                   {!carbEstimate ? (
-                    <p className="mt-3 text-sm text-teal-900/80">
+                    <p className="mt-3 text-sm text-[#065f46]">
                       Re-run the estimate to inspect or edit the itemized food breakdown again.
                     </p>
                   ) : null}
@@ -405,7 +405,7 @@ export default function MealForm() {
               ) : null}
 
               {carbsEstimated === null && !carbEstimate ? (
-                <div className="mt-4 rounded-2xl border border-dashed border-slate-300 bg-white/70 px-4 py-3 text-sm text-slate-500">
+                <div className="mt-4 rounded-2xl bg-[#ede8f5] px-4 py-3 text-sm text-[#8b7fa8] clay-inset">
                   Add a photo, then request a fallback estimate when a barcode or direct food match is not available.
                 </div>
               ) : null}
@@ -431,9 +431,9 @@ export default function MealForm() {
 
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               <label className="block">
-                <span className="mb-2 block text-sm font-medium text-slate-700">Tags</span>
+                <span className="mb-2 block text-sm font-bold text-[#6b5f83]">Tags</span>
                 <input
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white"
+                  className="w-full rounded-2xl border-0 bg-[#ede8f5] px-4 py-3 text-[#3d3252] outline-none transition focus:bg-[#f5f0fa] clay-inset"
                   name="tags"
                   onChange={(event) => setForm((current) => ({ ...current, tags: event.target.value }))}
                   placeholder="breakfast, pre-bolus, high-fat"
@@ -443,9 +443,9 @@ export default function MealForm() {
               </label>
 
               <label className="block">
-                <span className="mb-2 block text-sm font-medium text-slate-700">Notes</span>
+                <span className="mb-2 block text-sm font-bold text-[#6b5f83]">Notes</span>
                 <input
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white"
+                  className="w-full rounded-2xl border-0 bg-[#ede8f5] px-4 py-3 text-[#3d3252] outline-none transition focus:bg-[#f5f0fa] clay-inset"
                   name="notes"
                   onChange={(event) => setForm((current) => ({ ...current, notes: event.target.value }))}
                   placeholder="Felt low before eating, or label says 17 g carbs per bar"
@@ -455,16 +455,16 @@ export default function MealForm() {
               </label>
             </div>
 
-            <section className="mt-5 rounded-[1.75rem] border border-white/70 bg-slate-50/80 p-5">
+            <section className="mt-5 rounded-[2rem] bg-[#ede8f5]/60 p-5 clay-sm">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <h3 className="text-lg font-semibold text-slate-900">Foods in this meal</h3>
-                  <p className="mt-1 text-sm leading-6 text-slate-600">
+                  <h3 className="text-lg font-bold text-[#3d3252]">Foods in this meal</h3>
+                  <p className="mt-1 text-sm leading-6 text-[#7b6f96]">
                     Search foods, enter a portion in grams, and roll the carb total back into the meal.
                   </p>
                 </div>
                 <button
-                  className="inline-flex items-center justify-center rounded-full bg-slate-950 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800"
+                  className="inline-flex items-center justify-center rounded-full bg-[#8b5cf6] px-4 py-2.5 text-sm font-bold text-white clay-btn hover:bg-[#7c3aed]"
                   onClick={() => setIsFoodSearchOpen((current) => !current)}
                   type="button"
                 >
@@ -474,11 +474,11 @@ export default function MealForm() {
 
               <div className="mt-4 space-y-3">
                 {mealFoods === undefined ? (
-                  <div className="rounded-[1.5rem] border border-dashed border-slate-300 bg-white/70 p-4 text-sm text-slate-500">
+                  <div className="rounded-[1.5rem] bg-[#ede8f5] p-4 text-sm text-[#8b7fa8] clay-inset">
                     Loading meal foods...
                   </div>
                 ) : mealFoods.length === 0 ? (
-                  <div className="rounded-[1.5rem] border border-dashed border-slate-300 bg-white/70 p-4 text-sm leading-6 text-slate-500">
+                  <div className="rounded-[1.5rem] bg-[#ede8f5] p-4 text-sm leading-6 text-[#8b7fa8] clay-inset">
                     No foods added yet. Use search to add ingredients or packaged items with a portion size.
                   </div>
                 ) : (
@@ -486,20 +486,20 @@ export default function MealForm() {
                     {mealFoods.map((mealFood) => (
                       <div
                         key={mealFood.id}
-                        className="flex flex-col gap-3 rounded-[1.5rem] border border-white/70 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+                        className="flex flex-col gap-3 rounded-[1.5rem] bg-[#f5f0fa] px-4 py-3 sm:flex-row sm:items-center sm:justify-between clay-sm"
                       >
                         <div>
-                          <p className="font-medium text-slate-900">{mealFood.name}</p>
-                          <p className="mt-1 text-sm text-slate-500">
+                          <p className="font-bold text-[#3d3252]">{mealFood.name}</p>
+                          <p className="mt-1 text-sm text-[#8b7fa8]">
                             {mealFood.portionG.toFixed(1)} g portion
                           </p>
                         </div>
                         <div className="flex items-center gap-3">
-                          <p className="text-sm font-medium text-teal-800">
+                          <p className="text-sm font-bold text-[#059669]">
                             {mealFood.carbsForPortion.toFixed(1)} g carbs
                           </p>
                           <button
-                            className="rounded-full border border-rose-200 px-3 py-1.5 text-sm font-medium text-rose-700 transition hover:bg-rose-50"
+                            className="rounded-full bg-[#ffe4e6] px-3 py-1.5 text-sm font-bold text-[#be123c] clay-btn hover:bg-[#fecdd3]"
                             onClick={() => void handleDeleteMealFood(mealFood.id)}
                             type="button"
                           >
@@ -512,15 +512,15 @@ export default function MealForm() {
                 )}
               </div>
 
-              <div className="mt-4 rounded-[1.5rem] bg-teal-50 px-4 py-4">
+              <div className="mt-4 rounded-[1.5rem] bg-[#d1fae5] px-4 py-4 clay-tag">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-[0.16em] text-teal-700">Food total</p>
-                    <p className="mt-1 text-2xl font-semibold text-teal-950">{foodCarbTotal.toFixed(1)} g</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#059669]">Food total</p>
+                    <p className="mt-1 text-2xl font-extrabold text-[#064e3b]">{foodCarbTotal.toFixed(1)} g</p>
                   </div>
                   {suggestedFoodCarbs && form.carbsFinal !== suggestedFoodCarbs ? (
                     <button
-                      className="inline-flex items-center justify-center rounded-full border border-teal-200 bg-white px-4 py-2.5 text-sm font-medium text-teal-800 transition hover:bg-teal-100"
+                      className="inline-flex items-center justify-center rounded-full bg-[#f5f0fa] px-4 py-2.5 text-sm font-bold text-[#059669] clay-btn hover:bg-white"
                       onClick={() =>
                         setForm((current) => ({
                           ...current,
@@ -549,17 +549,17 @@ export default function MealForm() {
           </section>
 
           <aside className="space-y-5">
-            <section className="rounded-[1.75rem] border border-dashed border-teal-300 bg-teal-50/80 p-5">
-              <h3 className="text-lg font-semibold text-teal-950">Local-first workflow</h3>
-              <p className="mt-3 text-sm leading-6 text-teal-900/80">
+            <section className="rounded-[2rem] bg-gradient-to-br from-[#ede9fe] to-[#ddd6fe] p-5 clay">
+              <h3 className="text-lg font-bold text-[#4c1d95]">Local-first workflow</h3>
+              <p className="mt-3 text-sm leading-6 text-[#6d28d9]/80">
                 Meals, photos, barcode lookups, food items, reminders, server-managed integrations, and export/import
                 backups now stay inside the same app flow without putting API secrets in the browser.
               </p>
             </section>
 
-            <section className="rounded-[1.75rem] border border-white/70 bg-white/90 p-5 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
-              <h3 className="text-lg font-semibold text-slate-900">What saves now</h3>
-              <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-600">
+            <section className="rounded-[2rem] bg-[#f5f0fa] p-5 clay">
+              <h3 className="text-lg font-bold text-[#3d3252]">What saves now</h3>
+              <ul className="mt-3 space-y-2 text-sm leading-6 text-[#7b6f96]">
                 <li>Date and time of the meal.</li>
                 <li>Full-size photo plus a 200px thumbnail for lists.</li>
                 <li>Barcode-based packaged food lookup plus manual food search.</li>
@@ -573,19 +573,19 @@ export default function MealForm() {
         </div>
 
         {error ? (
-          <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</div>
+          <div className="rounded-2xl bg-[#ffe4e6] px-4 py-3 text-sm font-medium text-[#be123c] clay-inset">{error}</div>
         ) : null}
 
-        <div className="sticky bottom-[calc(env(safe-area-inset-bottom)+5.75rem)] z-10 -mx-1 flex flex-col gap-3 rounded-[1.5rem] border border-white/70 bg-white/95 p-3 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)] sm:static sm:mx-0 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:flex-row">
+        <div className="sticky bottom-[calc(env(safe-area-inset-bottom)+5.75rem)] z-10 -mx-1 flex flex-col gap-3 rounded-[2rem] bg-[#f5f0fa]/95 p-3 backdrop-blur clay sm:static sm:mx-0 sm:rounded-none sm:bg-transparent sm:p-0 sm:shadow-none sm:flex-row">
           <button
-            className="inline-flex items-center justify-center rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+            className="inline-flex items-center justify-center rounded-full bg-[#8b5cf6] px-5 py-3 text-sm font-bold text-white clay-btn hover:bg-[#7c3aed] disabled:cursor-not-allowed"
             disabled={isSaving}
             type="submit"
           >
             {isSaving ? "Saving..." : isEditing ? "Save changes" : "Save meal"}
           </button>
           <Link
-            className="inline-flex items-center justify-center rounded-full border border-slate-300 px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-white"
+            className="inline-flex items-center justify-center rounded-full bg-[#ede8f5] px-5 py-3 text-sm font-bold text-[#6b5f83] clay-btn hover:bg-[#f5f0fa]"
             to={isEditing ? "/meals" : "/"}
           >
             Cancel

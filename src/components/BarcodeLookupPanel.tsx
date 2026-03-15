@@ -34,8 +34,8 @@ function sanitiseBarcode(value: string) {
 
 function statusClasses(tone: StatusMessage["tone"]) {
   return tone === "success"
-    ? "border border-emerald-200 bg-emerald-50 text-emerald-800"
-    : "border border-rose-200 bg-rose-50 text-rose-700";
+    ? "bg-[#d1fae5] text-[#065f46]"
+    : "bg-[#ffe4e6] text-[#be123c]";
 }
 
 async function loadBarcodeScannerModule() {
@@ -286,17 +286,17 @@ export default function BarcodeLookupPanel({
   }
 
   return (
-    <section className="rounded-[1.75rem] border border-white/70 bg-white/90 p-6 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
+    <section className="rounded-[2rem] bg-[#f5f0fa] p-6 clay">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h3 className="text-lg font-semibold text-slate-900">Barcode lookup</h3>
-          <p className="mt-1 text-sm leading-6 text-slate-600">
+          <h3 className="text-lg font-bold text-[#3d3252]">Barcode lookup</h3>
+          <p className="mt-1 text-sm leading-6 text-[#7b6f96]">
             Prefer this for packaged foods like snack bars, yogurt cups, or bottled drinks. Barcode lookup is more
             reliable than photo estimation for branded items.
           </p>
         </div>
         <button
-          className="inline-flex items-center justify-center rounded-full border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center justify-center rounded-full bg-[#ede8f5] px-4 py-2.5 text-sm font-bold text-[#6b5f83] clay-btn hover:bg-[#f5f0fa] disabled:cursor-not-allowed"
           disabled={isPreparingScanner || isScanning || isScanningImage}
           onClick={() => void (isScanning ? stopScanner() : handleStartScanner())}
           type="button"
@@ -306,16 +306,16 @@ export default function BarcodeLookupPanel({
       </div>
 
       {!isOnline ? (
-        <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">
+        <div className="mt-4 rounded-2xl bg-[#fef3c7]/70 px-4 py-3 text-sm leading-6 font-medium text-[#92400e] clay-inset">
           You are offline. Barcode lookup needs a connection to fetch product nutrition data.
         </div>
       ) : null}
 
       <div className="mt-5 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
         <label className="block">
-          <span className="mb-2 block text-sm font-medium text-slate-700">Barcode digits</span>
+          <span className="mb-2 block text-sm font-bold text-[#6b5f83]">Barcode digits</span>
           <input
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white"
+            className="w-full rounded-2xl border-0 bg-[#ede8f5] px-4 py-3 text-[#3d3252] outline-none transition focus:bg-[#f5f0fa] clay-inset"
             inputMode="numeric"
             onChange={(event) => setBarcode(sanitiseBarcode(event.target.value))}
             placeholder="7290103770001"
@@ -324,7 +324,7 @@ export default function BarcodeLookupPanel({
           />
         </label>
         <button
-          className="inline-flex items-center justify-center rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400 sm:self-end"
+          className="inline-flex items-center justify-center rounded-full bg-[#8b5cf6] px-5 py-3 text-sm font-bold text-white clay-btn hover:bg-[#7c3aed] disabled:cursor-not-allowed sm:self-end"
           disabled={isLookingUp || isScanningImage}
           onClick={() => void handleBarcodeLookup(barcode)}
           type="button"
@@ -335,7 +335,7 @@ export default function BarcodeLookupPanel({
 
       <div className="mt-4 flex flex-wrap gap-3">
         <label
-          className="inline-flex cursor-pointer items-center justify-center rounded-full border border-slate-300 px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-white"
+          className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#ede8f5] px-5 py-3 text-sm font-bold text-[#6b5f83] clay-btn hover:bg-[#f5f0fa]"
           htmlFor={fileInputId}
         >
           {isScanningImage ? "Scanning image..." : "Scan from photo"}
@@ -349,7 +349,7 @@ export default function BarcodeLookupPanel({
           type="file"
         />
         <button
-          className="inline-flex items-center justify-center rounded-full border border-slate-300 px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-white"
+          className="inline-flex items-center justify-center rounded-full bg-[#ede8f5] px-5 py-3 text-sm font-bold text-[#6b5f83] clay-btn hover:bg-[#f5f0fa]"
           onClick={onOpenManualSearch}
           type="button"
         >
@@ -357,11 +357,11 @@ export default function BarcodeLookupPanel({
         </button>
       </div>
 
-      <p className="mt-4 text-sm leading-6 text-slate-500">
+      <p className="mt-4 text-sm leading-6 text-[#8b7fa8]">
         Live scanning needs HTTPS or localhost. The photo option still works on phones because it uses the file picker.
       </p>
 
-      <div className={isScanning ? "mt-5 overflow-hidden rounded-[1.5rem] border border-slate-200 bg-slate-950" : "hidden"}>
+      <div className={isScanning ? "mt-5 overflow-hidden rounded-[1.5rem] bg-[#3d3252] clay-inset" : "hidden"}>
         <div
           className={isScanning ? "min-h-64 w-full" : "h-0 w-0 overflow-hidden"}
           id={scannerElementId}
@@ -369,43 +369,43 @@ export default function BarcodeLookupPanel({
       </div>
 
       {status ? (
-        <div className={`mt-4 rounded-2xl px-4 py-3 text-sm leading-6 ${statusClasses(status.tone)}`}>
+        <div className={`mt-4 rounded-2xl px-4 py-3 text-sm leading-6 font-medium clay-inset ${statusClasses(status.tone)}`}>
           {status.message}
         </div>
       ) : null}
 
       {matchedFood ? (
-        <div className="mt-5 rounded-[1.5rem] border border-white/70 bg-slate-50/80 p-5">
+        <div className="mt-5 rounded-[1.5rem] bg-[#ede8f5]/60 p-5 clay-sm">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-slate-500">Matched product</p>
-              <h4 className="mt-2 text-xl font-semibold text-slate-900">{matchedFood.name}</h4>
-              {matchedFood.brand ? <p className="mt-1 text-sm text-slate-500">{matchedFood.brand}</p> : null}
-              <p className="mt-2 text-sm text-slate-500">Barcode {matchedFood.sourceId}</p>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8b7fa8]">Matched product</p>
+              <h4 className="mt-2 text-xl font-bold text-[#3d3252]">{matchedFood.name}</h4>
+              {matchedFood.brand ? <p className="mt-1 text-sm text-[#8b7fa8]">{matchedFood.brand}</p> : null}
+              <p className="mt-2 text-sm text-[#8b7fa8]">Barcode {matchedFood.sourceId}</p>
             </div>
-            <div className="rounded-[1.5rem] bg-teal-50 px-4 py-3 text-right">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-teal-700">Carbs</p>
-              <p className="mt-1 text-2xl font-semibold text-teal-950">{matchedFood.carbsPer100g.toFixed(1)} g</p>
-              <p className="text-xs text-teal-700">per 100 g</p>
+            <div className="rounded-[1.5rem] bg-[#d1fae5] px-4 py-3 text-right clay-tag">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#059669]">Carbs</p>
+              <p className="mt-1 text-2xl font-extrabold text-[#064e3b]">{matchedFood.carbsPer100g.toFixed(1)} g</p>
+              <p className="text-xs text-[#059669]">per 100 g</p>
             </div>
           </div>
 
           {matchedFood.servingSizeG !== null && matchedFood.carbsPerServing !== null ? (
-            <div className="mt-4 rounded-2xl border border-teal-100 bg-white px-4 py-3 text-sm leading-6 text-slate-600">
+            <div className="mt-4 rounded-2xl bg-[#d1fae5]/50 px-4 py-3 text-sm leading-6 text-[#065f46] clay-inset">
               Label serving: {matchedFood.servingSizeG.toFixed(0)} g for {matchedFood.carbsPerServing.toFixed(1)} g
               carbs.
             </div>
           ) : (
-            <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">
+            <div className="mt-4 rounded-2xl bg-[#fef3c7]/70 px-4 py-3 text-sm leading-6 font-medium text-[#92400e] clay-inset">
               This product did not include a reliable label serving size. Add a custom gram portion instead.
             </div>
           )}
 
           <div className="mt-5 grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
             <label className="block">
-              <span className="mb-2 block text-sm font-medium text-slate-700">Custom portion (g)</span>
+              <span className="mb-2 block text-sm font-bold text-[#6b5f83]">Custom portion (g)</span>
               <input
-                className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-teal-500"
+                className="w-full rounded-2xl border-0 bg-[#f5f0fa] px-4 py-3 text-[#3d3252] outline-none transition focus:bg-white clay-inset"
                 inputMode="decimal"
                 min="1"
                 onChange={(event) => setPortionG(event.target.value)}
@@ -415,7 +415,7 @@ export default function BarcodeLookupPanel({
               />
             </label>
             <button
-              className="inline-flex items-center justify-center rounded-full border border-slate-300 px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center rounded-full bg-[#ede8f5] px-5 py-3 text-sm font-bold text-[#6b5f83] clay-btn hover:bg-[#f5f0fa] disabled:cursor-not-allowed"
               disabled={isAdding || !Number.isFinite(parsedPortionG) || parsedPortionG <= 0}
               onClick={() => void handleAddPortion(parsedPortionG, `${parsedPortionG.toFixed(1)} g`)}
               type="button"
@@ -424,9 +424,9 @@ export default function BarcodeLookupPanel({
             </button>
           </div>
 
-          <div className="mt-4 rounded-[1.5rem] bg-teal-50 px-4 py-4">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-teal-700">Calculated carbs</p>
-            <p className="mt-1 text-3xl font-semibold text-teal-950">
+          <div className="mt-4 rounded-[1.5rem] bg-[#d1fae5] px-4 py-4 clay-tag">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#059669]">Calculated carbs</p>
+            <p className="mt-1 text-3xl font-extrabold text-[#064e3b]">
               {calculatedCarbs !== null ? `${calculatedCarbs.toFixed(1)} g` : "--"}
             </p>
           </div>
@@ -434,7 +434,7 @@ export default function BarcodeLookupPanel({
           <div className="mt-5 flex flex-wrap gap-3">
             {matchedFood.servingSizeG !== null ? (
               <button
-                className="inline-flex items-center justify-center rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+                className="inline-flex items-center justify-center rounded-full bg-[#8b5cf6] px-5 py-3 text-sm font-bold text-white clay-btn hover:bg-[#7c3aed] disabled:cursor-not-allowed"
                 disabled={isAdding}
                 onClick={() => void handleAddPortion(matchedFood.servingSizeG ?? 0, "the label serving")}
                 type="button"
@@ -443,7 +443,7 @@ export default function BarcodeLookupPanel({
               </button>
             ) : null}
             <button
-              className="inline-flex items-center justify-center rounded-full border border-slate-300 px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-white"
+              className="inline-flex items-center justify-center rounded-full bg-[#ede8f5] px-5 py-3 text-sm font-bold text-[#6b5f83] clay-btn hover:bg-[#f5f0fa]"
               onClick={onOpenManualSearch}
               type="button"
             >

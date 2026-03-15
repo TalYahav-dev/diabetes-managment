@@ -27,7 +27,7 @@ export default function MealHistory() {
 
   if (meals === undefined) {
     return (
-      <div className="rounded-[1.75rem] border border-dashed border-slate-300 bg-white/70 p-6 text-sm text-slate-500">
+      <div className="rounded-[2rem] bg-[#ede8f5] p-6 text-sm text-[#8b7fa8] clay-inset">
         Loading meal history...
       </div>
     );
@@ -35,7 +35,7 @@ export default function MealHistory() {
 
   if (meals.length === 0) {
     return (
-      <div className="rounded-[1.75rem] border border-dashed border-slate-300 bg-white/70 p-6 text-sm leading-6 text-slate-500">
+      <div className="rounded-[2rem] bg-[#ede8f5] p-6 text-sm leading-6 text-[#8b7fa8] clay-inset">
         No meals saved yet. Add the first meal from the dashboard to build your history.
       </div>
     );
@@ -45,9 +45,9 @@ export default function MealHistory() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-[1.75rem] border border-white/70 bg-white/85 p-6 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
-        <h2 className="text-xl font-semibold text-slate-900">Meal history</h2>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+      <section className="rounded-[2rem] bg-[#f5f0fa] p-6 clay">
+        <h2 className="text-xl font-bold text-[#3d3252]">Meal history</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-[#7b6f96]">
           Meals are grouped by day and stored locally in IndexedDB. Delete also clears linked future meal-food records.
         </p>
       </section>
@@ -56,10 +56,10 @@ export default function MealHistory() {
         <section key={dayKey} className="space-y-4">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <h3 className="text-lg font-semibold text-slate-900">{formatDayLabel(dayMeals[0].timestamp)}</h3>
-              <p className="text-sm text-slate-500">{dayMeals.length} meal(s)</p>
+              <h3 className="text-lg font-bold text-[#3d3252]">{formatDayLabel(dayMeals[0].timestamp)}</h3>
+              <p className="text-sm text-[#8b7fa8]">{dayMeals.length} meal(s)</p>
             </div>
-            <p className="text-sm font-medium text-slate-500">
+            <p className="text-sm font-bold text-[#8b7fa8]">
               {dayMeals.reduce((sum, meal) => sum + meal.carbsFinal, 0).toFixed(1)} g total
             </p>
           </div>
@@ -73,4 +73,3 @@ export default function MealHistory() {
     </div>
   );
 }
-

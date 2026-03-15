@@ -31,8 +31,8 @@ interface PendingImportState extends ParsedImportPreview {
 
 function statusMessageClasses(tone: StatusMessage["tone"]) {
   return tone === "success"
-    ? "border border-emerald-200 bg-emerald-50 text-emerald-800"
-    : "border border-rose-200 bg-rose-50 text-rose-700";
+    ? "bg-[#d1fae5] text-[#065f46]"
+    : "bg-[#ffe4e6] text-[#be123c]";
 }
 
 export default function Settings() {
@@ -335,28 +335,28 @@ export default function Settings() {
   if (!settings) {
     return (
       <div className="space-y-6">
-        <section className="rounded-[1.75rem] border border-white/70 bg-white/85 p-6 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
-          <h2 className="text-2xl font-semibold text-slate-900">Settings</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+        <section className="rounded-[2rem] bg-[#f5f0fa] p-6 clay">
+          <h2 className="text-2xl font-bold text-[#3d3252]">Settings</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#7b6f96]">
             Loading local settings, reminders, and backup controls from IndexedDB.
           </p>
         </section>
 
-        <div className="animate-pulse rounded-[1.75rem] border border-white/70 bg-white/80 p-6 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.2)]">
-          <div className="h-5 w-40 rounded-full bg-slate-200" />
-          <div className="mt-4 h-20 rounded-[1.5rem] bg-slate-100" />
+        <div className="animate-pulse rounded-[2rem] bg-[#f5f0fa] p-6 clay">
+          <div className="h-5 w-40 rounded-full bg-[#ede8f5]" />
+          <div className="mt-4 h-20 rounded-[1.5rem] bg-[#ede8f5]" />
           <div className="mt-4 grid gap-4 md:grid-cols-2">
-            <div className="h-14 rounded-2xl bg-slate-100" />
-            <div className="h-14 rounded-2xl bg-slate-100" />
+            <div className="h-14 rounded-2xl bg-[#ede8f5]" />
+            <div className="h-14 rounded-2xl bg-[#ede8f5]" />
           </div>
         </div>
 
-        <div className="animate-pulse rounded-[1.75rem] border border-white/70 bg-white/80 p-6 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.2)]">
-          <div className="h-5 w-48 rounded-full bg-slate-200" />
+        <div className="animate-pulse rounded-[2rem] bg-[#f5f0fa] p-6 clay">
+          <div className="h-5 w-48 rounded-full bg-[#ede8f5]" />
           <div className="mt-4 grid gap-4 md:grid-cols-3">
-            <div className="h-24 rounded-[1.5rem] bg-slate-100" />
-            <div className="h-24 rounded-[1.5rem] bg-slate-100" />
-            <div className="h-24 rounded-[1.5rem] bg-slate-100" />
+            <div className="h-24 rounded-[1.5rem] bg-[#ede8f5]" />
+            <div className="h-24 rounded-[1.5rem] bg-[#ede8f5]" />
+            <div className="h-24 rounded-[1.5rem] bg-[#ede8f5]" />
           </div>
         </div>
       </div>
@@ -365,27 +365,27 @@ export default function Settings() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-[1.75rem] border border-white/70 bg-white/85 p-6 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
-        <h2 className="text-2xl font-semibold text-slate-900">Settings</h2>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+      <section className="rounded-[2rem] bg-[#f5f0fa] p-6 clay">
+        <h2 className="text-2xl font-bold text-[#3d3252]">Settings</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-[#7b6f96]">
           Local preferences, reminders, and backups still live in IndexedDB on this device. Integration secrets now
           stay on the server, not in the browser.
         </p>
       </section>
 
       <form className="space-y-5" onSubmit={handleSubmit}>
-        <section className="rounded-[1.75rem] border border-white/70 bg-white/90 p-6 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
+        <section className="rounded-[2rem] bg-[#f5f0fa] p-6 clay">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-              <h3 className="text-lg font-semibold text-slate-900">Server-managed integrations</h3>
-              <p className="mt-1 max-w-3xl text-sm leading-6 text-slate-600">
+              <h3 className="text-lg font-bold text-[#3d3252]">Server-managed integrations</h3>
+              <p className="mt-1 max-w-3xl text-sm leading-6 text-[#7b6f96]">
                 OpenAI, Nightscout, and USDA credentials are now read from the Node server environment. This browser
                 no longer stores those values in IndexedDB.
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
               <button
-                className="inline-flex items-center justify-center rounded-full border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center justify-center rounded-full bg-[#ede8f5] px-4 py-2.5 text-sm font-bold text-[#6b5f83] clay-btn hover:bg-[#f5f0fa] disabled:cursor-not-allowed"
                 disabled={isLoadingServerConfig}
                 onClick={() => void refreshServerConfig()}
                 type="button"
@@ -393,7 +393,7 @@ export default function Settings() {
                 {isLoadingServerConfig ? "Checking..." : "Refresh status"}
               </button>
               <button
-                className="inline-flex items-center justify-center rounded-full bg-slate-950 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+                className="inline-flex items-center justify-center rounded-full bg-[#8b5cf6] px-4 py-2.5 text-sm font-bold text-white clay-btn hover:bg-[#7c3aed] disabled:cursor-not-allowed"
                 disabled={isTestingNightscout || !serverConfig?.integrations.nightscout.configured}
                 onClick={() => void handleNightscoutTest()}
                 type="button"
@@ -403,50 +403,50 @@ export default function Settings() {
             </div>
           </div>
 
-          <div className="mt-4 rounded-[1.5rem] bg-slate-50 px-4 py-4 text-sm leading-6 text-slate-600">
+          <div className="mt-4 rounded-[1.5rem] bg-[#ede8f5] px-4 py-4 text-sm leading-6 text-[#7b6f96] clay-inset">
             Configure
-            <code className="mx-1 rounded bg-white px-1.5 py-0.5 text-xs text-slate-700">OPENAI_API_KEY</code>,
-            <code className="mx-1 rounded bg-white px-1.5 py-0.5 text-xs text-slate-700">USDA_API_KEY</code>,
-            <code className="mx-1 rounded bg-white px-1.5 py-0.5 text-xs text-slate-700">NIGHTSCOUT_URL</code>, and
-            <code className="mx-1 rounded bg-white px-1.5 py-0.5 text-xs text-slate-700">NIGHTSCOUT_AUTH</code>
+            <code className="mx-1 rounded-lg bg-[#f5f0fa] px-1.5 py-0.5 text-xs font-bold text-[#6b5f83]">OPENAI_API_KEY</code>,
+            <code className="mx-1 rounded-lg bg-[#f5f0fa] px-1.5 py-0.5 text-xs font-bold text-[#6b5f83]">USDA_API_KEY</code>,
+            <code className="mx-1 rounded-lg bg-[#f5f0fa] px-1.5 py-0.5 text-xs font-bold text-[#6b5f83]">NIGHTSCOUT_URL</code>, and
+            <code className="mx-1 rounded-lg bg-[#f5f0fa] px-1.5 py-0.5 text-xs font-bold text-[#6b5f83]">NIGHTSCOUT_AUTH</code>
             on the server, then restart it. Legacy browser-stored integration values are scrubbed automatically.
           </div>
 
           {serverConfigError ? (
-            <div className="mt-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+            <div className="mt-4 rounded-2xl bg-[#ffe4e6] px-4 py-3 text-sm font-medium text-[#be123c] clay-inset">
               {serverConfigError}
             </div>
           ) : null}
 
           <div className="mt-4 grid gap-4 md:grid-cols-3">
-            <div className="rounded-[1.5rem] bg-slate-50 px-4 py-4">
-              <p className="text-sm uppercase tracking-[0.16em] text-slate-500">OpenAI</p>
-              <p className="mt-2 text-2xl font-semibold text-slate-950">
+            <div className="rounded-[1.5rem] bg-[#ede8f5] px-4 py-4 clay-sm">
+              <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">OpenAI</p>
+              <p className="mt-2 text-2xl font-extrabold text-[#3d3252]">
                 {serverConfig?.integrations.openai.configured ? "Configured" : isLoadingServerConfig ? "Checking" : "Missing"}
               </p>
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm text-[#7b6f96]">
                 {serverConfig?.integrations.openai.configured
                   ? `Server model: ${serverConfig.integrations.openai.model ?? "gpt-4o-mini"}`
                   : "Meal-photo estimation stays disabled until the server has an OpenAI key."}
               </p>
             </div>
-            <div className="rounded-[1.5rem] bg-slate-50 px-4 py-4">
-              <p className="text-sm uppercase tracking-[0.16em] text-slate-500">Nightscout</p>
-              <p className="mt-2 text-2xl font-semibold text-slate-950">
+            <div className="rounded-[1.5rem] bg-[#ede8f5] px-4 py-4 clay-sm">
+              <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">Nightscout</p>
+              <p className="mt-2 text-2xl font-extrabold text-[#3d3252]">
                 {serverConfig?.integrations.nightscout.configured ? "Configured" : isLoadingServerConfig ? "Checking" : "Missing"}
               </p>
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm text-[#7b6f96]">
                 {serverConfig?.integrations.nightscout.configured
                   ? "BG polling now runs through the server-side proxy."
                   : "Dashboard and BG chart stay disabled until the server has Nightscout access."}
               </p>
             </div>
-            <div className="rounded-[1.5rem] bg-slate-50 px-4 py-4">
-              <p className="text-sm uppercase tracking-[0.16em] text-slate-500">USDA</p>
-              <p className="mt-2 text-2xl font-semibold text-slate-950">
+            <div className="rounded-[1.5rem] bg-[#ede8f5] px-4 py-4 clay-sm">
+              <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">USDA</p>
+              <p className="mt-2 text-2xl font-extrabold text-[#3d3252]">
                 {serverConfig?.integrations.usda.configured ? "Configured" : isLoadingServerConfig ? "Checking" : "Optional"}
               </p>
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm text-[#7b6f96]">
                 {serverConfig?.integrations.usda.configured
                   ? "Food search includes USDA fallback results through the server."
                   : "Open Food Facts still works without USDA; add a USDA key on the server for better coverage."}
@@ -455,23 +455,23 @@ export default function Settings() {
           </div>
 
           {nightscoutStatus ? (
-            <div className={`mt-4 rounded-2xl px-4 py-3 text-sm ${statusMessageClasses(nightscoutStatus.tone)}`}>
+            <div className={`mt-4 rounded-2xl px-4 py-3 text-sm font-medium clay-inset ${statusMessageClasses(nightscoutStatus.tone)}`}>
               {nightscoutStatus.message}
             </div>
           ) : null}
         </section>
 
-        <section className="rounded-[1.75rem] border border-white/70 bg-white/90 p-6 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
+        <section className="rounded-[2rem] bg-[#f5f0fa] p-6 clay">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-              <h3 className="text-lg font-semibold text-slate-900">Reminders</h3>
-              <p className="mt-1 max-w-3xl text-sm leading-6 text-slate-600">
+              <h3 className="text-lg font-bold text-[#3d3252]">Reminders</h3>
+              <p className="mt-1 max-w-3xl text-sm leading-6 text-[#7b6f96]">
                 Configure meal, water, or custom reminders. Foreground checks run every 30 seconds while the app is
                 open, and background periodic sync is registered when the browser supports it.
               </p>
             </div>
             <button
-              className="inline-flex items-center justify-center rounded-full bg-slate-950 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800"
+              className="inline-flex items-center justify-center rounded-full bg-[#8b5cf6] px-4 py-2.5 text-sm font-bold text-white clay-btn hover:bg-[#7c3aed]"
               onClick={() => {
                 setEditingReminder(null);
                 setIsReminderFormOpen(true);
@@ -484,28 +484,28 @@ export default function Settings() {
           </div>
 
           <div className="mt-4 grid gap-4 md:grid-cols-3">
-            <div className="rounded-[1.5rem] bg-slate-50 px-4 py-4">
-              <p className="text-sm uppercase tracking-[0.16em] text-slate-500">Permission</p>
-              <p className="mt-2 text-2xl font-semibold text-slate-950">{permissionLabel()}</p>
-              <p className="mt-2 text-sm text-slate-600">
+            <div className="rounded-[1.5rem] bg-[#ede8f5] px-4 py-4 clay-sm">
+              <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">Permission</p>
+              <p className="mt-2 text-2xl font-extrabold text-[#3d3252]">{permissionLabel()}</p>
+              <p className="mt-2 text-sm text-[#7b6f96]">
                 {isNotificationSupported
                   ? "Grant permission so the app can show local reminder notifications."
                   : "This browser cannot show notifications."}
               </p>
             </div>
-            <div className="rounded-[1.5rem] bg-slate-50 px-4 py-4">
-              <p className="text-sm uppercase tracking-[0.16em] text-slate-500">Background sync</p>
-              <p className="mt-2 text-2xl font-semibold text-slate-950">{backgroundSyncLabel()}</p>
-              <p className="mt-2 text-sm text-slate-600">
+            <div className="rounded-[1.5rem] bg-[#ede8f5] px-4 py-4 clay-sm">
+              <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">Background sync</p>
+              <p className="mt-2 text-2xl font-extrabold text-[#3d3252]">{backgroundSyncLabel()}</p>
+              <p className="mt-2 text-sm text-[#7b6f96]">
                 If unsupported, reminders still fire while the app stays open in the foreground.
               </p>
             </div>
-            <div className="rounded-[1.5rem] bg-slate-50 px-4 py-4">
-              <p className="text-sm uppercase tracking-[0.16em] text-slate-500">Active reminders</p>
-              <p className="mt-2 text-2xl font-semibold text-slate-950">
+            <div className="rounded-[1.5rem] bg-[#ede8f5] px-4 py-4 clay-sm">
+              <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">Active reminders</p>
+              <p className="mt-2 text-2xl font-extrabold text-[#3d3252]">
                 {reminders?.filter((reminder) => reminder.enabled).length ?? 0}
               </p>
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm text-[#7b6f96]">
                 {reminders?.length ?? 0} total reminder{(reminders?.length ?? 0) === 1 ? "" : "s"} saved locally.
               </p>
             </div>
@@ -513,27 +513,27 @@ export default function Settings() {
 
           <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
             <button
-              className="inline-flex items-center justify-center rounded-full border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center rounded-full bg-[#ede8f5] px-4 py-2.5 text-sm font-bold text-[#6b5f83] clay-btn hover:bg-[#f5f0fa] disabled:cursor-not-allowed"
               disabled={!isNotificationSupported || permission === "granted"}
               onClick={() => void handleNotificationPermissionClick()}
               type="button"
             >
               {permission === "granted" ? "Notifications enabled" : "Enable notifications"}
             </button>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-[#8b7fa8]">
               Permission can be changed later in browser settings if needed.
             </p>
           </div>
 
           {reminderStatus ? (
-            <div className={`mt-4 rounded-2xl px-4 py-3 text-sm ${statusMessageClasses(reminderStatus.tone)}`}>
+            <div className={`mt-4 rounded-2xl px-4 py-3 text-sm font-medium clay-inset ${statusMessageClasses(reminderStatus.tone)}`}>
               {reminderStatus.message}
             </div>
           ) : null}
 
           {isReminderFormOpen ? (
-            <div className="mt-5 rounded-[1.75rem] border border-slate-200 bg-slate-50/70 p-5">
-              <h4 className="text-base font-semibold text-slate-900">
+            <div className="mt-5 rounded-[2rem] bg-[#ede8f5]/60 p-5 clay-sm">
+              <h4 className="text-base font-bold text-[#3d3252]">
                 {editingReminder ? "Edit reminder" : "New reminder"}
               </h4>
               <div className="mt-4">
@@ -551,58 +551,58 @@ export default function Settings() {
 
           <div className="mt-5 space-y-3">
             {reminders === undefined ? (
-              <div className="rounded-[1.5rem] border border-dashed border-slate-300 bg-white/70 p-4 text-sm text-slate-500">
+              <div className="rounded-[1.5rem] bg-[#ede8f5] p-4 text-sm text-[#8b7fa8] clay-inset">
                 Loading reminders...
               </div>
             ) : reminders.length === 0 ? (
-              <div className="rounded-[1.5rem] border border-dashed border-slate-300 bg-white/70 p-4 text-sm leading-6 text-slate-500">
+              <div className="rounded-[1.5rem] bg-[#ede8f5] p-4 text-sm leading-6 text-[#8b7fa8] clay-inset">
                 No reminders saved yet. Add meal, water, or custom reminders here.
               </div>
             ) : (
               reminders.map((reminder) => (
                 <article
                   key={reminder.id}
-                  className="rounded-[1.5rem] border border-white/70 bg-white px-4 py-4 shadow-[0_12px_32px_-28px_rgba(15,23,42,0.55)]"
+                  className="rounded-[1.5rem] bg-[#f5f0fa] px-4 py-4 clay-sm"
                 >
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <h4 className="text-base font-semibold text-slate-900">{reminder.label}</h4>
-                        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium uppercase tracking-[0.12em] text-slate-700">
+                        <h4 className="text-base font-bold text-[#3d3252]">{reminder.label}</h4>
+                        <span className="rounded-full bg-[#ede8f5] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#6b5f83] clay-tag">
                           {reminder.type}
                         </span>
                         <span
-                          className={`rounded-full px-3 py-1 text-xs font-medium uppercase tracking-[0.12em] ${
+                          className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] clay-tag ${
                             reminder.enabled
-                              ? "bg-emerald-100 text-emerald-800"
-                              : "bg-slate-100 text-slate-500"
+                              ? "bg-[#d1fae5] text-[#065f46]"
+                              : "bg-[#ede8f5] text-[#8b7fa8]"
                           }`}
                         >
                           {reminder.enabled ? "Enabled" : "Paused"}
                         </span>
                       </div>
-                      <p className="mt-2 text-sm text-slate-600">
+                      <p className="mt-2 text-sm text-[#7b6f96]">
                         {reminder.timeOfDay} • {formatReminderDays(reminder.daysOfWeek)}
                       </p>
                       {reminder.lastFiredAt ? (
-                        <p className="mt-1 text-sm text-slate-500">
+                        <p className="mt-1 text-sm text-[#8b7fa8]">
                           Last fired: {formatMealTimestamp(reminder.lastFiredAt)}
                         </p>
                       ) : (
-                        <p className="mt-1 text-sm text-slate-500">Not fired yet.</p>
+                        <p className="mt-1 text-sm text-[#8b7fa8]">Not fired yet.</p>
                       )}
                     </div>
 
                     <div className="flex flex-wrap gap-2">
                       <button
-                        className="rounded-full border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+                        className="rounded-full bg-[#ede8f5] px-3 py-2 text-sm font-bold text-[#6b5f83] clay-btn hover:bg-[#f5f0fa]"
                         onClick={() => void setReminderEnabled(reminder.id, !reminder.enabled)}
                         type="button"
                       >
                         {reminder.enabled ? "Pause" : "Enable"}
                       </button>
                       <button
-                        className="rounded-full border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+                        className="rounded-full bg-[#ede8f5] px-3 py-2 text-sm font-bold text-[#6b5f83] clay-btn hover:bg-[#f5f0fa]"
                         onClick={() => {
                           setEditingReminder(reminder);
                           setIsReminderFormOpen(true);
@@ -613,7 +613,7 @@ export default function Settings() {
                         Edit
                       </button>
                       <button
-                        className="rounded-full border border-rose-200 px-3 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-50"
+                        className="rounded-full bg-[#ffe4e6] px-3 py-2 text-sm font-bold text-[#be123c] clay-btn hover:bg-[#fecdd3]"
                         onClick={() => void handleReminderDelete(reminder)}
                         type="button"
                       >
@@ -627,11 +627,11 @@ export default function Settings() {
           </div>
         </section>
 
-        <section className="rounded-[1.75rem] border border-white/70 bg-white/90 p-6 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
+        <section className="rounded-[2rem] bg-[#f5f0fa] p-6 clay">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-              <h3 className="text-lg font-semibold text-slate-900">Backup & restore</h3>
-              <p className="mt-1 max-w-3xl text-sm leading-6 text-slate-600">
+              <h3 className="text-lg font-bold text-[#3d3252]">Backup & restore</h3>
+              <p className="mt-1 max-w-3xl text-sm leading-6 text-[#7b6f96]">
                 Export every Dexie table to a JSON backup, then validate imports before any current local data is
                 replaced. Export and import both work fully offline.
               </p>
@@ -639,12 +639,12 @@ export default function Settings() {
           </div>
 
           <div className="mt-4 grid gap-4 md:grid-cols-3">
-            <div className="rounded-[1.5rem] bg-slate-50 px-4 py-4">
-              <p className="text-sm uppercase tracking-[0.16em] text-slate-500">Local records</p>
-              <p className="mt-2 text-2xl font-semibold text-slate-950">
-                {backupInventory ? totalSavedRecords : "…"}
+            <div className="rounded-[1.5rem] bg-[#ede8f5] px-4 py-4 clay-sm">
+              <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">Local records</p>
+              <p className="mt-2 text-2xl font-extrabold text-[#3d3252]">
+                {backupInventory ? totalSavedRecords : "..."}
               </p>
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm text-[#7b6f96]">
                 {backupInventory
                   ? totalSavedRecords === 0
                     ? "No meals, foods, reminders, or saved settings are stored yet."
@@ -652,45 +652,45 @@ export default function Settings() {
                   : "Loading current IndexedDB summary."}
               </p>
             </div>
-            <div className="rounded-[1.5rem] bg-slate-50 px-4 py-4">
-              <p className="text-sm uppercase tracking-[0.16em] text-slate-500">Meals with photos</p>
-              <p className="mt-2 text-2xl font-semibold text-slate-950">
-                {backupInventory ? backupInventory.mealsWithPhotos : "…"}
+            <div className="rounded-[1.5rem] bg-[#ede8f5] px-4 py-4 clay-sm">
+              <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">Meals with photos</p>
+              <p className="mt-2 text-2xl font-extrabold text-[#3d3252]">
+                {backupInventory ? backupInventory.mealsWithPhotos : "..."}
               </p>
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm text-[#7b6f96]">
                 Full meal photos and thumbnails can be excluded to keep the backup smaller.
               </p>
             </div>
-            <div className="rounded-[1.5rem] bg-slate-50 px-4 py-4">
-              <p className="text-sm uppercase tracking-[0.16em] text-slate-500">Import mode</p>
-              <p className="mt-2 text-2xl font-semibold text-slate-950">Replace all</p>
-              <p className="mt-2 text-sm text-slate-600">
+            <div className="rounded-[1.5rem] bg-[#ede8f5] px-4 py-4 clay-sm">
+              <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">Import mode</p>
+              <p className="mt-2 text-2xl font-extrabold text-[#3d3252]">Replace all</p>
+              <p className="mt-2 text-sm text-[#7b6f96]">
                 Validation runs first, then import replaces current local meals, foods, reminders, and settings.
               </p>
             </div>
           </div>
 
-          <p className="mt-4 text-sm leading-6 text-slate-600">
+          <p className="mt-4 text-sm leading-6 text-[#7b6f96]">
             {backupInventory
               ? `Tables: ${backupInventory.meals} meals, ${backupInventory.foods} foods, ${backupInventory.mealFoods} meal-food rows, ${backupInventory.reminders} reminders, ${backupInventory.settings} settings.`
               : "Loading current table counts..."}
           </p>
 
           <div className="mt-5 grid gap-5 xl:grid-cols-2">
-            <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50/70 p-5">
-              <h4 className="text-base font-semibold text-slate-900">Export</h4>
-              <p className="mt-2 text-sm leading-6 text-slate-600">
+            <div className="rounded-[1.5rem] bg-[#ede8f5]/60 p-5 clay-sm">
+              <h4 className="text-base font-bold text-[#3d3252]">Export</h4>
+              <p className="mt-2 text-sm leading-6 text-[#7b6f96]">
                 Download a backup in {form.exportFormat.toUpperCase()} format for safekeeping or device migration.
               </p>
 
-              <label className="mt-4 flex items-start gap-3 rounded-[1.25rem] border border-slate-200 bg-white px-4 py-3">
+              <label className="mt-4 flex items-start gap-3 rounded-[1.25rem] bg-[#f5f0fa] px-4 py-3 clay-inset">
                 <input
                   checked={includePhotosInExport}
-                  className="mt-1 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-500"
+                  className="mt-1 h-4 w-4 rounded accent-[#8b5cf6]"
                   onChange={(event) => setIncludePhotosInExport(event.target.checked)}
                   type="checkbox"
                 />
-                <span className="text-sm leading-6 text-slate-600">
+                <span className="text-sm leading-6 text-[#7b6f96]">
                   Include full-size meal photos and thumbnails. Disable this for smaller backups when image restore is
                   not required.
                 </span>
@@ -698,25 +698,25 @@ export default function Settings() {
 
               <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <button
-                  className="inline-flex items-center justify-center rounded-full bg-slate-950 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+                  className="inline-flex items-center justify-center rounded-full bg-[#8b5cf6] px-4 py-2.5 text-sm font-bold text-white clay-btn hover:bg-[#7c3aed] disabled:cursor-not-allowed"
                   disabled={isExporting}
                   onClick={() => void handleExportBackup()}
                   type="button"
                 >
                   {isExporting ? "Preparing backup..." : "Download backup"}
                 </button>
-                <p className="text-sm text-slate-500">Backups stay entirely local to this browser session.</p>
+                <p className="text-sm text-[#8b7fa8]">Backups stay entirely local to this browser session.</p>
               </div>
             </div>
 
-            <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50/70 p-5">
-              <h4 className="text-base font-semibold text-slate-900">Import</h4>
-              <p className="mt-2 text-sm leading-6 text-slate-600">
+            <div className="rounded-[1.5rem] bg-[#ede8f5]/60 p-5 clay-sm">
+              <h4 className="text-base font-bold text-[#3d3252]">Import</h4>
+              <p className="mt-2 text-sm leading-6 text-[#7b6f96]">
                 Choose a previously exported JSON file. The file is validated first, then you confirm the replacement.
               </p>
 
               <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <label className="inline-flex cursor-pointer items-center justify-center rounded-full border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-white">
+                <label className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#ede8f5] px-4 py-2.5 text-sm font-bold text-[#6b5f83] clay-btn hover:bg-[#f5f0fa]">
                   <input
                     accept=".json,application/json"
                     className="sr-only"
@@ -726,28 +726,28 @@ export default function Settings() {
                   />
                   {isPreparingImport ? "Validating..." : "Choose backup file"}
                 </label>
-                <p className="text-sm text-slate-500">Invalid files are rejected before any local write happens.</p>
+                <p className="text-sm text-[#8b7fa8]">Invalid files are rejected before any local write happens.</p>
               </div>
             </div>
           </div>
 
           {backupStatus ? (
-            <div className={`mt-4 rounded-2xl px-4 py-3 text-sm ${statusMessageClasses(backupStatus.tone)}`}>
+            <div className={`mt-4 rounded-2xl px-4 py-3 text-sm font-medium clay-inset ${statusMessageClasses(backupStatus.tone)}`}>
               {backupStatus.message}
             </div>
           ) : null}
 
           {pendingImport ? (
-            <div className="mt-5 rounded-[1.75rem] border border-slate-200 bg-slate-50/70 p-5">
+            <div className="mt-5 rounded-[2rem] bg-[#ede8f5]/60 p-5 clay-sm">
               <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                 <div>
-                  <h4 className="text-base font-semibold text-slate-900">Validated import ready</h4>
-                  <p className="mt-1 text-sm leading-6 text-slate-600">
+                  <h4 className="text-base font-bold text-[#3d3252]">Validated import ready</h4>
+                  <p className="mt-1 text-sm leading-6 text-[#7b6f96]">
                     {pendingImport.fileName} • exported {formatMealTimestamp(pendingImport.summary.exportedAt)}
                   </p>
                 </div>
                 <button
-                  className="rounded-full border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-white"
+                  className="rounded-full bg-[#ede8f5] px-3 py-2 text-sm font-bold text-[#6b5f83] clay-btn hover:bg-[#f5f0fa]"
                   disabled={isImporting}
                   onClick={() => setPendingImport(null)}
                   type="button"
@@ -757,37 +757,37 @@ export default function Settings() {
               </div>
 
               <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                <div className="rounded-[1.5rem] bg-white px-4 py-4">
-                  <p className="text-sm uppercase tracking-[0.16em] text-slate-500">Meals</p>
-                  <p className="mt-2 text-2xl font-semibold text-slate-950">{pendingImport.summary.meals}</p>
+                <div className="rounded-[1.5rem] bg-[#f5f0fa] px-4 py-4 clay-sm">
+                  <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">Meals</p>
+                  <p className="mt-2 text-2xl font-extrabold text-[#3d3252]">{pendingImport.summary.meals}</p>
                 </div>
-                <div className="rounded-[1.5rem] bg-white px-4 py-4">
-                  <p className="text-sm uppercase tracking-[0.16em] text-slate-500">Foods</p>
-                  <p className="mt-2 text-2xl font-semibold text-slate-950">{pendingImport.summary.foods}</p>
+                <div className="rounded-[1.5rem] bg-[#f5f0fa] px-4 py-4 clay-sm">
+                  <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">Foods</p>
+                  <p className="mt-2 text-2xl font-extrabold text-[#3d3252]">{pendingImport.summary.foods}</p>
                 </div>
-                <div className="rounded-[1.5rem] bg-white px-4 py-4">
-                  <p className="text-sm uppercase tracking-[0.16em] text-slate-500">Meal foods</p>
-                  <p className="mt-2 text-2xl font-semibold text-slate-950">{pendingImport.summary.mealFoods}</p>
+                <div className="rounded-[1.5rem] bg-[#f5f0fa] px-4 py-4 clay-sm">
+                  <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">Meal foods</p>
+                  <p className="mt-2 text-2xl font-extrabold text-[#3d3252]">{pendingImport.summary.mealFoods}</p>
                 </div>
-                <div className="rounded-[1.5rem] bg-white px-4 py-4">
-                  <p className="text-sm uppercase tracking-[0.16em] text-slate-500">Reminders</p>
-                  <p className="mt-2 text-2xl font-semibold text-slate-950">{pendingImport.summary.reminders}</p>
+                <div className="rounded-[1.5rem] bg-[#f5f0fa] px-4 py-4 clay-sm">
+                  <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">Reminders</p>
+                  <p className="mt-2 text-2xl font-extrabold text-[#3d3252]">{pendingImport.summary.reminders}</p>
                 </div>
-                <div className="rounded-[1.5rem] bg-white px-4 py-4">
-                  <p className="text-sm uppercase tracking-[0.16em] text-slate-500">Settings</p>
-                  <p className="mt-2 text-2xl font-semibold text-slate-950">{pendingImport.summary.settings}</p>
+                <div className="rounded-[1.5rem] bg-[#f5f0fa] px-4 py-4 clay-sm">
+                  <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">Settings</p>
+                  <p className="mt-2 text-2xl font-extrabold text-[#3d3252]">{pendingImport.summary.settings}</p>
                 </div>
-                <div className="rounded-[1.5rem] bg-white px-4 py-4">
-                  <p className="text-sm uppercase tracking-[0.16em] text-slate-500">Photo sets</p>
-                  <p className="mt-2 text-2xl font-semibold text-slate-950">{pendingImport.summary.mealsWithPhotos}</p>
+                <div className="rounded-[1.5rem] bg-[#f5f0fa] px-4 py-4 clay-sm">
+                  <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">Photo sets</p>
+                  <p className="mt-2 text-2xl font-extrabold text-[#3d3252]">{pendingImport.summary.mealsWithPhotos}</p>
                 </div>
               </div>
 
               <div
-                className={`mt-4 rounded-2xl px-4 py-3 text-sm ${
+                className={`mt-4 rounded-2xl px-4 py-3 text-sm font-medium clay-inset ${
                   pendingImport.summary.includePhotos
-                    ? "border border-emerald-200 bg-emerald-50 text-emerald-800"
-                    : "border border-amber-200 bg-amber-50 text-amber-900"
+                    ? "bg-[#d1fae5] text-[#065f46]"
+                    : "bg-[#fef3c7] text-[#92400e]"
                 }`}
               >
                 {pendingImport.summary.includePhotos
@@ -795,14 +795,14 @@ export default function Settings() {
                   : "This backup excludes meal photos. Meal descriptions, carb values, and timestamps will restore, but images will remain empty."}
               </div>
 
-              <p className="mt-4 text-sm leading-6 text-slate-600">
+              <p className="mt-4 text-sm leading-6 text-[#7b6f96]">
                 Confirming the import replaces the current local Dexie tables on this device. Invalid JSON cannot be
                 imported.
               </p>
 
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">
                 <button
-                  className="inline-flex items-center justify-center rounded-full bg-slate-950 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+                  className="inline-flex items-center justify-center rounded-full bg-[#8b5cf6] px-4 py-2.5 text-sm font-bold text-white clay-btn hover:bg-[#7c3aed] disabled:cursor-not-allowed"
                   disabled={isImporting}
                   onClick={() => void handleConfirmImport()}
                   type="button"
@@ -810,7 +810,7 @@ export default function Settings() {
                   {isImporting ? "Importing..." : "Confirm import"}
                 </button>
                 <button
-                  className="inline-flex items-center justify-center rounded-full border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center justify-center rounded-full bg-[#ede8f5] px-4 py-2.5 text-sm font-bold text-[#6b5f83] clay-btn hover:bg-[#f5f0fa] disabled:cursor-not-allowed"
                   disabled={isImporting}
                   onClick={() => setPendingImport(null)}
                   type="button"
@@ -822,13 +822,13 @@ export default function Settings() {
           ) : null}
         </section>
 
-        <section className="rounded-[1.75rem] border border-white/70 bg-white/90 p-6 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
-          <h3 className="text-lg font-semibold text-slate-900">App defaults</h3>
+        <section className="rounded-[2rem] bg-[#f5f0fa] p-6 clay">
+          <h3 className="text-lg font-bold text-[#3d3252]">App defaults</h3>
           <div className="mt-4 grid gap-5 md:grid-cols-3">
             <label className="block">
-              <span className="mb-2 block text-sm font-medium text-slate-700">Carb unit</span>
+              <span className="mb-2 block text-sm font-bold text-[#6b5f83]">Carb unit</span>
               <select
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white"
+                className="w-full rounded-2xl border-0 bg-[#ede8f5] px-4 py-3 text-[#3d3252] outline-none transition focus:bg-[#f5f0fa] clay-inset"
                 onChange={(event) =>
                   setForm((current) => ({
                     ...current,
@@ -842,9 +842,9 @@ export default function Settings() {
             </label>
 
             <label className="block">
-              <span className="mb-2 block text-sm font-medium text-slate-700">Theme</span>
+              <span className="mb-2 block text-sm font-bold text-[#6b5f83]">Theme</span>
               <select
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white"
+                className="w-full rounded-2xl border-0 bg-[#ede8f5] px-4 py-3 text-[#3d3252] outline-none transition focus:bg-[#f5f0fa] clay-inset"
                 onChange={(event) =>
                   setForm((current) => ({
                     ...current,
@@ -859,9 +859,9 @@ export default function Settings() {
             </label>
 
             <label className="block">
-              <span className="mb-2 block text-sm font-medium text-slate-700">Export format</span>
+              <span className="mb-2 block text-sm font-bold text-[#6b5f83]">Export format</span>
               <select
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white"
+                className="w-full rounded-2xl border-0 bg-[#ede8f5] px-4 py-3 text-[#3d3252] outline-none transition focus:bg-[#f5f0fa] clay-inset"
                 onChange={(event) =>
                   setForm((current) => ({
                     ...current,
@@ -877,11 +877,11 @@ export default function Settings() {
         </section>
 
         {status ? (
-          <div className="rounded-2xl border border-slate-200 bg-white/70 px-4 py-3 text-sm text-slate-600">{status}</div>
+          <div className="rounded-2xl bg-[#ede8f5] px-4 py-3 text-sm font-medium text-[#6b5f83] clay-inset">{status}</div>
         ) : null}
 
         <button
-          className="inline-flex items-center justify-center rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+          className="inline-flex items-center justify-center rounded-full bg-[#8b5cf6] px-5 py-3 text-sm font-bold text-white clay-btn hover:bg-[#7c3aed] disabled:cursor-not-allowed"
           disabled={isSaving}
           type="submit"
         >

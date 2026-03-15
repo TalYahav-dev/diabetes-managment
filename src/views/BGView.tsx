@@ -18,10 +18,10 @@ const RANGE_OPTIONS: NightscoutRangeHours[] = [3, 6, 12, 24];
 
 function rangeButtonClasses(isActive: boolean) {
   return [
-    "rounded-full px-4 py-2 text-sm font-medium transition",
+    "rounded-full px-4 py-2 text-sm font-bold transition",
     isActive
-      ? "bg-slate-950 text-white"
-      : "border border-slate-200 bg-white text-slate-700 hover:border-teal-300 hover:text-teal-900"
+      ? "bg-[#8b5cf6] text-white shadow-[inset_2px_2px_4px_rgba(100,50,200,0.3),inset_-2px_-2px_4px_rgba(180,160,255,0.4)]"
+      : "bg-[#ede8f5] text-[#6b5f83] clay-btn hover:bg-[#f5f0fa]"
   ].join(" ");
 }
 
@@ -51,18 +51,18 @@ export default function BGView() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-[1.75rem] border border-white/70 bg-white/85 p-6 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
+      <section className="rounded-[2rem] bg-[#f5f0fa] p-6 clay">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <h2 className="text-2xl font-semibold text-slate-900">BG / CGM</h2>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
+            <h2 className="text-2xl font-bold text-[#3d3252]">BG / CGM</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-[#7b6f96]">
               Nightscout readings are plotted with a 70-180 mg/dL target band and meal markers from the local meal
               log. The chart stays inactive until Nightscout is configured on the server.
             </p>
           </div>
           <div className="flex gap-3">
             <button
-              className="inline-flex items-center justify-center rounded-full border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center rounded-full bg-[#ede8f5] px-4 py-2.5 text-sm font-bold text-[#6b5f83] clay-btn hover:bg-[#f5f0fa] disabled:cursor-not-allowed"
               disabled={!isConfigured || !isOnline || isLoading}
               onClick={() => refresh()}
               type="button"
@@ -70,7 +70,7 @@ export default function BGView() {
               {isLoading ? "Refreshing..." : "Refresh"}
             </button>
             <Link
-              className="inline-flex items-center justify-center rounded-full bg-slate-950 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800"
+              className="inline-flex items-center justify-center rounded-full bg-[#8b5cf6] px-4 py-2.5 text-sm font-bold text-white clay-btn hover:bg-[#7c3aed]"
               to="/settings"
             >
               Integration status
@@ -80,7 +80,7 @@ export default function BGView() {
       </section>
 
       {!isConfigured ? (
-        <section className="rounded-[1.75rem] border border-dashed border-amber-300 bg-amber-50/90 p-6 text-sm leading-6 text-amber-900">
+        <section className="rounded-[2rem] bg-[#fef3c7]/70 p-6 text-sm leading-6 font-medium text-[#92400e] clay-inset">
           {isLoadingServerConfig
             ? "Checking server integration status."
             : "Configure Nightscout on the server, then return here to load current BG readings and chart history."}
@@ -88,42 +88,42 @@ export default function BGView() {
       ) : (
         <>
           {!isOnline ? (
-            <section className="rounded-[1.75rem] border border-amber-200 bg-amber-50/90 p-6 text-sm leading-6 text-amber-900">
+            <section className="rounded-[2rem] bg-[#fef3c7]/70 p-6 text-sm leading-6 font-medium text-[#92400e] clay-inset">
               You are offline. Nightscout refresh is paused until the connection returns.
             </section>
           ) : null}
 
-          <section className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_repeat(3,minmax(0,1fr))]">
-            <article className="rounded-[1.75rem] bg-slate-950 px-6 py-6 text-white shadow-[0_28px_70px_-38px_rgba(15,23,42,0.85)]">
-              <p className="text-sm uppercase tracking-[0.16em] text-teal-200">Current BG</p>
+          <section className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_repeat(3,minmax(0,1fr))]">
+            <article className="rounded-[2.5rem] bg-gradient-to-br from-[#fbcfe8] via-[#f9a8d4] to-[#f472b6] px-6 py-6 text-white clay-lg">
+              <p className="text-sm uppercase tracking-[0.16em] font-bold text-white/80">Current BG</p>
               {currentEntry ? (
                 <>
                   <div className="mt-3 flex items-end gap-3">
-                    <p className="text-5xl font-semibold tracking-tight">{currentEntry.sgv}</p>
+                    <p className="text-5xl font-extrabold tracking-tight">{currentEntry.sgv}</p>
                     <div className="pb-1">
-                      <p className="text-2xl font-semibold text-teal-200">
+                      <p className="text-2xl font-bold text-white/90">
                         {getNightscoutDirectionSymbol(currentEntry.direction)}
                       </p>
-                      <p className="text-xs uppercase tracking-[0.12em] text-slate-300">
+                      <p className="text-xs uppercase tracking-[0.12em] font-bold text-white/70">
                         {getNightscoutDirectionLabel(currentEntry.direction)}
                       </p>
                     </div>
                   </div>
-                  <p className="mt-3 text-sm text-slate-300">
+                  <p className="mt-3 text-sm text-white/75">
                     {currentBgStatus} • {formatTimeSince(currentEntry.date)} • {formatMealTimestamp(currentEntry.date)}
                   </p>
                 </>
               ) : (
-                <p className="mt-4 text-sm text-slate-300">
+                <p className="mt-4 text-sm text-white/75">
                   {isLoading ? "Loading current Nightscout reading..." : "No SGV reading returned for this range yet."}
                 </p>
               )}
             </article>
 
-            <article className="rounded-[1.75rem] border border-white/70 bg-white/85 p-5 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
-              <p className="text-sm uppercase tracking-[0.16em] text-slate-500">Target status</p>
-              <p className="mt-3 text-3xl font-semibold text-slate-950">{currentBgStatus}</p>
-              <p className="mt-2 text-sm text-slate-600">
+            <article className="rounded-[2rem] bg-[#f5f0fa] p-5 clay">
+              <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">Target status</p>
+              <p className="mt-3 text-3xl font-extrabold text-[#3d3252]">{currentBgStatus}</p>
+              <p className="mt-2 text-sm text-[#7b6f96]">
                 {isCurrentBgInTarget === null
                   ? "Waiting for Nightscout data."
                   : isCurrentBgInTarget
@@ -132,30 +132,30 @@ export default function BGView() {
               </p>
             </article>
 
-            <article className="rounded-[1.75rem] border border-white/70 bg-white/85 p-5 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
-              <p className="text-sm uppercase tracking-[0.16em] text-slate-500">Last sync</p>
-              <p className="mt-3 text-3xl font-semibold text-slate-950">
+            <article className="rounded-[2rem] bg-[#f5f0fa] p-5 clay">
+              <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">Last sync</p>
+              <p className="mt-3 text-3xl font-extrabold text-[#3d3252]">
                 {lastUpdatedAt ? formatTimeSince(lastUpdatedAt) : "Not yet"}
               </p>
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm text-[#7b6f96]">
                 {lastUpdatedAt ? formatMealTimestamp(lastUpdatedAt) : "No successful Nightscout sync has completed."}
               </p>
             </article>
 
-            <article className="rounded-[1.75rem] border border-white/70 bg-white/85 p-5 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
-              <p className="text-sm uppercase tracking-[0.16em] text-slate-500">Window</p>
-              <p className="mt-3 text-3xl font-semibold text-slate-950">{rangeHours}h</p>
-              <p className="mt-2 text-sm text-slate-600">
+            <article className="rounded-[2rem] bg-[#f5f0fa] p-5 clay">
+              <p className="text-sm uppercase tracking-[0.16em] font-bold text-[#8b7fa8]">Window</p>
+              <p className="mt-3 text-3xl font-extrabold text-[#3d3252]">{rangeHours}h</p>
+              <p className="mt-2 text-sm text-[#7b6f96]">
                 {entries.length} reading(s) and {mealsInRange.length} meal marker(s) in the selected range.
               </p>
             </article>
           </section>
 
-          <section className="rounded-[1.75rem] border border-white/70 bg-white/90 p-6 shadow-[0_18px_45px_-32px_rgba(15,23,42,0.55)]">
+          <section className="rounded-[2rem] bg-[#f5f0fa] p-6 clay">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <h3 className="text-lg font-semibold text-slate-900">History range</h3>
-                <p className="mt-1 text-sm leading-6 text-slate-600">
+                <h3 className="text-lg font-bold text-[#3d3252]">History range</h3>
+                <p className="mt-1 text-sm leading-6 text-[#7b6f96]">
                   Switch between 3, 6, 12, and 24 hours. Meal markers use locally saved meal timestamps.
                 </p>
               </div>
@@ -174,7 +174,7 @@ export default function BGView() {
             </div>
 
             {error ? (
-              <div className="mt-5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+              <div className="mt-5 rounded-2xl bg-[#ffe4e6] px-4 py-3 text-sm font-medium text-[#be123c] clay-inset">
                 {error}
               </div>
             ) : null}
@@ -182,19 +182,19 @@ export default function BGView() {
             {entries.length > 0 ? (
               <div className="mt-5 space-y-4">
                 <BGChart entries={entries} meals={mealsInRange} />
-                <div className="flex flex-wrap gap-3 text-xs font-medium uppercase tracking-[0.12em] text-slate-500">
-                  <span className="rounded-full bg-emerald-100 px-3 py-1 text-emerald-900">Target range 70-180 mg/dL</span>
-                  <span className="rounded-full bg-amber-100 px-3 py-1 text-amber-900">Meal markers from local logs</span>
-                  <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-700">Nightscout SGV line</span>
+                <div className="flex flex-wrap gap-3 text-xs font-bold uppercase tracking-[0.12em] text-[#8b7fa8]">
+                  <span className="rounded-full bg-[#d1fae5] px-3 py-1 text-[#065f46] clay-tag">Target range 70-180 mg/dL</span>
+                  <span className="rounded-full bg-[#fef3c7] px-3 py-1 text-[#92400e] clay-tag">Meal markers from local logs</span>
+                  <span className="rounded-full bg-[#ede8f5] px-3 py-1 text-[#6b5f83] clay-tag">Nightscout SGV line</span>
                 </div>
               </div>
             ) : !isLoading ? (
-              <div className="mt-5 rounded-[1.75rem] border border-dashed border-slate-300 bg-white/70 p-6 text-sm leading-6 text-slate-500">
+              <div className="mt-5 rounded-[2rem] bg-[#ede8f5] p-6 text-sm leading-6 text-[#8b7fa8] clay-inset">
                 No SGV entries were returned for the selected range. Check the server Nightscout configuration and
                 data availability.
               </div>
             ) : (
-              <div className="mt-5 rounded-[1.75rem] border border-dashed border-slate-300 bg-white/70 p-6 text-sm text-slate-500">
+              <div className="mt-5 rounded-[2rem] bg-[#ede8f5] p-6 text-sm text-[#8b7fa8] clay-inset">
                 Loading Nightscout readings...
               </div>
             )}
